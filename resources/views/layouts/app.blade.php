@@ -1,3 +1,4 @@
+@hasSection('content')
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -32,6 +33,9 @@
     </footer>
 
 </body>
+</html>
+@else
+<!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
     <head>
         <meta charset="utf-8">
@@ -67,3 +71,4 @@
         </div>
     </body>
 </html>
+@endif
