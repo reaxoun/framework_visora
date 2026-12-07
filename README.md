@@ -37,12 +37,12 @@ VISORA adalah platform digital berbasis Laravel yang menghubungkan pelanggan (**
 
 ## Pembagian Tugas Kelompok
 
-| Anggota | Tanggung Jawab Utama |
-| --- | --- |
-| **Zalfa (Ketua)** | M1 (Kategori Layanan), T1 Backend (Pemesanan + `DB::transaction()`), Authentication, RBAC (Admin, User, Eksekutor), Seeder Akun, Koordinasi Kelompok |
-| **Eve** | M2 (Paket Layanan), T1 Frontend, T2 (Penugasan Pesanan), Layout Blade, Halaman Guest, Dashboard per Role |
-| **Helga** | M3 (CRUD Master Data Add-on Layanan), T3 (Penerimaan Pesanan oleh Eksekutor), Pengelolaan GitHub & PR, Penyusunan README, Koordinasi Testing |
-| **Zanuba** | T4 (Pengerjaan Pesanan), T5 (Pengunggahan Hasil Pekerjaan), Koordinasi Database & ERD, Laporan Query Builder |
+| Anggota | NIM | Tanggung Jawab Utama |
+| --- | --- | --- |
+| **Zalfa Zahiya Nur Widianti (Ketua)** | `434251143` | M1 (Kategori Layanan), T1 Backend (Pemesanan + `DB::transaction()`), Authentication, RBAC (Admin, User, Eksekutor), Seeder Akun, Koordinasi Kelompok |
+| **Evelyn Indriany** | `434251116` | M2 (Paket Layanan), T1 Frontend, T2 (Penugasan Pesanan), Layout Blade, Halaman Guest, Dashboard per Role |
+| **Helga Dianova Ardhani** | `434251119` | M3 (CRUD Master Data Add-on Layanan), T3 (Penerimaan Pesanan oleh Eksekutor), Pengelolaan GitHub & PR, Penyusunan README, Koordinasi Testing |
+| **Zanuba Zahidah Muazzaroh** | `434251144` | T4 (Pengerjaan Pesanan), T5 (Pengunggahan Hasil Pekerjaan), Koordinasi Database & ERD, Laporan Query Builder |
 
 ---
 
