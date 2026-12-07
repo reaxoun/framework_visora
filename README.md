@@ -1,59 +1,109 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# VISORA — Platform Pemesanan Jasa Video Editing & Desain Grafis
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+VISORA adalah platform digital berbasis Laravel yang menghubungkan pelanggan (**User**) dengan tenaga kreatif (**Eksekutor**) untuk pemesanan jasa **Video Editing** dan **Desain Grafis** secara terorganisir, mulai dari pemilihan paket layanan, penugasan oleh **Admin**, penerimaan pesanan, pembaruan progres, hingga pengunggahan hasil akhir.
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Fokus Layanan
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+1. **Jasa Video Editing**: video promosi produk/bisnis, konten media sosial (Instagram Reels & TikTok), video YouTube (vlog & edukasi), dan video cinematic.
+2. **Jasa Desain Grafis**: desain logo & identitas brand, poster & flyer promosi, konten media sosial (Feed & Story), serta banner & brosur promosi.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+---
 
-## Learning Laravel
+## Alur Transaksi & Master Data
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+### Master Data
+- **M1 — Kategori Layanan** (`kategori_layanan`)
+- **M2 — Paket Layanan Jasa** (`paket_layanan`)
+- **M3 — Add-on Layanan** (`addon_layanan`)
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### Transaksi Bisnis
+- **T1 — Pemesanan Paket Layanan** (Pelaksana: User)
+- **T2 — Penugasan Pesanan** (Pelaksana: Admin)
+- **T3 — Penerimaan Pesanan** (Pelaksana: Eksekutor)
+- **T4 — Pengerjaan Pesanan** (Pelaksana: Eksekutor)
+- **T5 — Pengunggahan Hasil Pekerjaan** (Pelaksana: Eksekutor)
 
-## Laravel Sponsors
+> **Catatan:** Registrasi dan login dibuat sebagai fitur authentication/RBAC dan tidak dihitung sebagai transaksi bisnis.
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+---
 
-### Premium Partners
+## Pembagian Tugas Kelompok
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+| Anggota | Tanggung Jawab Utama |
+| --- | --- |
+| **Zalfa (Ketua)** | M1 (Kategori Layanan), T1 Backend (Pemesanan + `DB::transaction()`), Authentication, RBAC (Admin, User, Eksekutor), Seeder Akun, Koordinasi Kelompok |
+| **Eve** | M2 (Paket Layanan), T1 Frontend, T2 (Penugasan Pesanan), Layout Blade, Halaman Guest, Dashboard per Role |
+| **Helga** | M3 (CRUD Master Data Add-on Layanan), T3 (Penerimaan Pesanan oleh Eksekutor), Pengelolaan GitHub & PR, Penyusunan README, Koordinasi Testing |
+| **Zanuba** | T4 (Pengerjaan Pesanan), T5 (Pengunggahan Hasil Pekerjaan), Koordinasi Database & ERD, Laporan Query Builder |
 
-## Contributing
+---
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Cara Instalasi (Lokal)
 
-## Code of Conduct
+1. **Clone repository**
+   ```bash
+   git clone <url-repository-visora>
+   cd visora
+   ```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+2. **Install dependency PHP & Node.js**
+   ```bash
+   composer install
+   npm install
+   ```
 
-## Security Vulnerabilities
+3. **Salin file konfigurasi environment**
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+4. **Konfigurasi Database**
+   - Untuk **MySQL** (menggunakan skema `visora.sql` atau migrasi Laravel):
+     Sesuaikan `DB_CONNECTION=mysql`, `DB_HOST`, `DB_PORT`, `DB_DATABASE=visora`, `DB_USERNAME`, dan `DB_PASSWORD` pada `.env`, lalu impor `visora.sql` atau jalankan:
+     ```bash
+     php artisan migrate
+     ```
+   - Untuk **SQLite** (pengembangan cepat):
+     ```bash
+     php artisan migrate
+     ```
 
-## License
+5. **Build aset frontend & jalankan server**
+   ```bash
+   npm run build
+   php artisan serve
+   ```
+   Akses aplikasi di `http://127.0.0.1:8000`.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+---
+
+## Akun Seeder
+
+> Seeder akun pengguna dikelola pada bagian Authentication & RBAC (Zalfa). Setelah seeder dijalankan (`php artisan db:seed`), akun default per role dapat digunakan untuk login:
+
+| Role | Email | Password | Keterangan |
+| --- | --- | --- | --- |
+| **Admin** | `admin@visora.test` | `password` | Mengelola master data & penugasan pesanan (T2) |
+| **User** | `user@visora.test` | `password` | Melakukan pemesanan paket layanan (T1) |
+| **Eksekutor** | `eksekutor@visora.test` | `password` | Menerima/menolak pesanan (T3), update progres (T4), unggah hasil (T5) |
+
+*(Sesuaikan kredensial di atas apabila seeder pada PR Authentication menggunakan email/password yang berbeda.)*
+
+---
+
+## Menjalankan Pengujian (Testing)
+
+Jalankan seluruh pengujian atau pengujian per fitur menggunakan PHPUnit / Artisan:
+
+```bash
+php artisan test
+```
+
+Atau jalankan pengujian fitur spesifik (contoh untuk M3 & T3):
+
+```bash
+php -d extension=pdo_sqlite vendor/phpunit/phpunit/phpunit tests/Feature/AddonLayananTest.php tests/Feature/PenerimaanPesananTest.php
+```
