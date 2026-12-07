@@ -29,6 +29,12 @@ VISORA adalah platform digital berbasis Laravel yang menghubungkan pelanggan (**
 
 ---
 
+## Entity Relationship Diagram (ERD)
+
+![ERD VISORA](docs/erd-visora.jpg)
+
+---
+
 ## Pembagian Tugas Kelompok
 
 | Anggota | Tanggung Jawab Utama |
