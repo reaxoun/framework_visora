@@ -15,7 +15,7 @@
         </p>
         <div class="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
             <a href="#paket" class="rounded-lg bg-white text-indigo-700 font-semibold px-6 py-3 hover:bg-indigo-50">Lihat Paket</a>
-            <a href="#" class="rounded-lg border border-white/60 font-semibold px-6 py-3 hover:bg-white/10">Daftar Sekarang</a>
+            <a href="{{ route('register') }}" class="rounded-lg border border-white/60 font-semibold px-6 py-3 hover:bg-white/10">Daftar Sekarang</a>
         </div>
     </div>
 </section>

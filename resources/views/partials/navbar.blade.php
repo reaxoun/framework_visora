@@ -12,8 +12,8 @@
             <a href="/home" class="hover:text-indigo-600">Beranda</a>
 
             @if ($role === 'guest')
-                <a href="#" class="hover:text-indigo-600">Login</a>
-                <a href="#" class="rounded-lg bg-indigo-600 text-white px-4 py-2 hover:bg-indigo-700">Daftar</a>
+                <a href="{{ route('login') }}" class="hover:text-indigo-600">Login</a>
+                <a href="{{ route('register') }}" class="rounded-lg bg-indigo-600 text-white px-4 py-2 hover:bg-indigo-700">Daftar</a>
             @endif
 
             @if ($role === 'admin')
