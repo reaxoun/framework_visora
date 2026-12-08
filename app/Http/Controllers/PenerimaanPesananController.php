@@ -106,7 +106,7 @@ class PenerimaanPesananController extends Controller
                 ->with('error', 'Penugasan ini sudah pernah direspon sebelumnya.');
         }
 
-        DB::transaction(function () use ($penugasanId, $validated) {
+        DB::transaction(function () use ($penugasan, $penugasanId, $validated) {
             PenerimaanPesanan::create([
                 'penugasan_id' => $penugasanId,
                 'status_penerimaan' => $validated['status_penerimaan'],
@@ -120,6 +120,15 @@ class PenerimaanPesananController extends Controller
                     'status_penugasan' => $validated['status_penerimaan'],
                     'updated_at' => now(),
                 ]);
+
+            if ($validated['status_penerimaan'] === 'ditolak' && Schema::hasTable('pemesanan')) {
+                DB::table('pemesanan')
+                    ->where('id', $penugasan->pemesanan_id)
+                    ->update([
+                        'status' => 'menunggu_penugasan',
+                        'updated_at' => now(),
+                    ]);
+            }
         });
 
         $pesan = $validated['status_penerimaan'] === 'diterima'
@@ -152,13 +161,24 @@ class PenerimaanPesananController extends Controller
                 ->keyBy('id');
         }
 
-        return $items->map(function ($item) use ($pemesananMap, $paketMap) {
+        $addonsByOrder = collect();
+        if (Schema::hasTable('pemesanan_addon') && Schema::hasTable('addon_layanan')) {
+            $addonsByOrder = DB::table('pemesanan_addon')
+                ->join('addon_layanan', 'addon_layanan.id', '=', 'pemesanan_addon.addon_layanan_id')
+                ->whereIn('pemesanan_addon.pemesanan_id', $pemesananIds)
+                ->select('pemesanan_addon.pemesanan_id', 'addon_layanan.nama_addon')
+                ->get()
+                ->groupBy('pemesanan_id');
+        }
+
+        return $items->map(function ($item) use ($pemesananMap, $paketMap, $addonsByOrder) {
             $pemesanan = $pemesananMap->get($item->pemesanan_id);
             $item->brief = $pemesanan->brief ?? null;
             $item->deadline = $pemesanan->deadline ?? null;
             $item->nama_paket = $pemesanan && isset($pemesanan->paket_layanan_id)
                 ? ($paketMap->get($pemesanan->paket_layanan_id)->nama_paket ?? null)
                 : null;
+            $item->addons = $addonsByOrder->get($item->pemesanan_id, collect());
 
             return $item;
         });

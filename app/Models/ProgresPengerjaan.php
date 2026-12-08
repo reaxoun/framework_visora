@@ -27,7 +27,6 @@ class ProgresPengerjaan extends Model
         ];
     }
 
-    // Relasi ke tabel pengerjaan
     public function pengerjaan(): BelongsTo
     {
         return $this->belongsTo(Pengerjaan::class, 'pengerjaan_id');

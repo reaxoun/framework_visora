@@ -125,22 +125,49 @@ class AddonLayananTest extends TestCase
 
     public function test_cannot_delete_addon_used_in_pemesanan_addon(): void
     {
+        $kategori = \App\Models\KategoriLayanan::create([
+            'nama_kategori' => 'Video Editing',
+            'deskripsi' => null,
+            'status' => 'aktif',
+        ]);
+
+        $paket = \App\Models\PaketLayanan::create([
+            'kategori_layanan_id' => $kategori->id,
+            'nama_paket' => 'Video Reels',
+            'deskripsi' => null,
+            'harga' => 150000,
+            'estimasi_hari' => 3,
+            'status' => 'aktif',
+        ]);
+
         $addon = AddonLayanan::create([
+            'kategori_layanan_id' => $kategori->id,
             'nama_addon' => 'Motion Graphic',
             'deskripsi' => null,
             'harga' => 200000,
             'status' => 'aktif',
         ]);
 
-        Schema::create('pemesanan_addon', function (Blueprint $table) {
-            $table->id();
-            $table->unsignedBigInteger('pemesanan_id');
-            $table->unsignedBigInteger('addon_layanan_id');
-        });
+        $pemesananId = DB::table('pemesanan')->insertGetId([
+            'user_id' => $this->admin->id,
+            'paket_layanan_id' => $paket->id,
+            'brief' => 'Tes brief',
+            'deadline' => now()->addDays(5)->toDateString(),
+            'harga_paket' => 150000,
+            'total_harga' => 350000,
+            'status' => 'menunggu_penugasan',
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
 
         DB::table('pemesanan_addon')->insert([
-            'pemesanan_id' => 1,
+            'pemesanan_id' => $pemesananId,
             'addon_layanan_id' => $addon->id,
+            'jumlah' => 1,
+            'harga_satuan' => 200000,
+            'subtotal' => 200000,
+            'created_at' => now(),
+            'updated_at' => now(),
         ]);
 
         $this->delete(route('addon-layanan.destroy', $addon))

@@ -14,6 +14,12 @@
         @if (!empty($penugasan->nama_paket))
             <div><span class="text-slate-500">Paket Layanan:</span> <span class="font-medium">{{ $penugasan->nama_paket }}</span></div>
         @endif
+        @if (!empty($penugasan->addons) && $penugasan->addons->isNotEmpty())
+            <div>
+                <span class="text-slate-500">Add-on Pesanan:</span>
+                <span class="font-medium">{{ $penugasan->addons->pluck('nama_addon')->join(', ') }}</span>
+            </div>
+        @endif
         @if (!empty($penugasan->deadline))
             <div><span class="text-slate-500">Deadline:</span> <span class="font-medium">{{ \Carbon\Carbon::parse($penugasan->deadline)->format('d M Y') }}</span></div>
         @endif
@@ -34,13 +40,21 @@
     </div>
 
     @if ($penerimaan)
-        <div class="bg-white rounded-2xl border border-slate-200 p-6 text-sm space-y-2">
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 text-sm space-y-3">
             <h2 class="font-semibold text-base">Respon Sudah Tercatat</h2>
             <p>Status: <span class="font-semibold uppercase">{{ $penerimaan->status_penerimaan }}</span></p>
             @if ($penerimaan->alasan)
                 <p>Alasan: {{ $penerimaan->alasan }}</p>
             @endif
             <p class="text-slate-500">Tanggal Respon: {{ $penerimaan->tanggal_respon->format('d M Y H:i') }}</p>
+            @if ($penerimaan->status_penerimaan === 'diterima' && Route::has('pengerjaan-pesanan.show'))
+                <div class="pt-2">
+                    <a href="{{ route('pengerjaan-pesanan.show', $penugasan->id) }}"
+                       class="inline-flex rounded-lg bg-indigo-600 text-white font-semibold px-4 py-2 text-xs hover:bg-indigo-700">
+                        Lanjut ke Pengerjaan Pesanan (T4) &rarr;
+                    </a>
+                </div>
+            @endif
         </div>
     @else
         <form method="POST" action="{{ route('penerimaan-pesanan.store', $penugasan->id) }}"

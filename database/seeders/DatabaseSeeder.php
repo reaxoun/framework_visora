@@ -10,6 +10,9 @@ class DatabaseSeeder extends Seeder
     {
         $this->call([
             UserSeeder::class,
+            KategoriLayananSeeder::class,
+            PaketLayananSeeder::class,
+            AddonLayananSeeder::class,
         ]);
     }
 }

@@ -28,20 +28,17 @@ class Pengerjaan extends Model
         ];
     }
 
-    // Relasi ke tabel penugasan
     public function penugasan(): BelongsTo
     {
         return $this->belongsTo(Penugasan::class, 'penugasan_id');
     }
 
-    // Relasi ke riwayat progres
     public function progres(): HasMany
     {
         return $this->hasMany(ProgresPengerjaan::class, 'pengerjaan_id');
     }
 
-    // Relasi ke hasil pekerjaan
-    public function hasilPekerjaan(): HasMany
+    public function hasil(): HasMany
     {
         return $this->hasMany(HasilPekerjaan::class, 'pengerjaan_id');
     }

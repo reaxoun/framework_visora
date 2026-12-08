@@ -1,13 +1,31 @@
 @csrf
 
-<div>
-    <label for="nama_addon" class="block text-sm font-medium text-slate-700">Nama Add-on <span class="text-red-500">*</span></label>
-    <input id="nama_addon" type="text" name="nama_addon" value="{{ old('nama_addon', $addon->nama_addon ?? '') }}" required maxlength="150"
-           placeholder="Contoh: Revisi Ekspres 24 Jam"
-           class="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
-    @error('nama_addon')
-        <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
-    @enderror
+<div class="grid sm:grid-cols-2 gap-4">
+    <div>
+        <label for="kategori_layanan_id" class="block text-sm font-medium text-slate-700">Kategori Layanan</label>
+        <select id="kategori_layanan_id" name="kategori_layanan_id"
+                class="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="">Semua Kategori (Video Editing & Desain Grafis)</option>
+            @foreach ($kategoris ?? [] as $kat)
+                <option value="{{ $kat->id }}" @selected((string) old('kategori_layanan_id', $addon->kategori_layanan_id ?? '') === (string) $kat->id)>
+                    {{ $kat->nama_kategori }}
+                </option>
+            @endforeach
+        </select>
+        @error('kategori_layanan_id')
+            <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
+        @enderror
+    </div>
+
+    <div>
+        <label for="nama_addon" class="block text-sm font-medium text-slate-700">Nama Add-on <span class="text-red-500">*</span></label>
+        <input id="nama_addon" type="text" name="nama_addon" value="{{ old('nama_addon', $addon->nama_addon ?? '') }}" required maxlength="150"
+               placeholder="Contoh: Pengerjaan Ekspres 24 Jam"
+               class="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+        @error('nama_addon')
+            <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
+        @enderror
+    </div>
 </div>
 
 <div>

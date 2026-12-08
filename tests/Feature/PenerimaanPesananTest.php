@@ -156,9 +156,34 @@ class PenerimaanPesananTest extends TestCase
 
     private function seedPenugasan(int $eksekutorId): int
     {
+        $admin = User::factory()->create(['role' => 'admin']);
+        $customer = User::factory()->create(['role' => 'user']);
+        $kategori = \App\Models\KategoriLayanan::firstOrCreate(
+            ['nama_kategori' => 'Video Editing'],
+            ['status' => 'aktif']
+        );
+        $paket = \App\Models\PaketLayanan::create([
+            'kategori_layanan_id' => $kategori->id,
+            'nama_paket' => 'Video Reels',
+            'harga' => 150000,
+            'estimasi_hari' => 3,
+            'status' => 'aktif',
+        ]);
+        $pemesananId = DB::table('pemesanan')->insertGetId([
+            'user_id' => $customer->id,
+            'paket_layanan_id' => $paket->id,
+            'brief' => 'Brief tes',
+            'deadline' => now()->addDays(5)->toDateString(),
+            'harga_paket' => 150000,
+            'total_harga' => 150000,
+            'status' => 'dalam_penugasan',
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+
         return (int) DB::table('penugasan')->insertGetId([
-            'pemesanan_id' => 101,
-            'admin_id' => 1,
+            'pemesanan_id' => $pemesananId,
+            'admin_id' => $admin->id,
             'eksekutor_id' => $eksekutorId,
             'tanggal_penugasan' => now(),
             'status_penugasan' => 'menunggu_respon',
