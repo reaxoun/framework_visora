@@ -31,7 +31,7 @@ class AuthController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect('/dashboard')
+        return redirect()->route('dashboard')
             ->with('success', 'Registrasi berhasil!');
     }
 
@@ -46,7 +46,7 @@ class AuthController extends Controller
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
 
-            return redirect()->intended('/dashboard');
+            return redirect()->intended(route('dashboard', absolute: false));
         }
 
         return back()->withErrors([

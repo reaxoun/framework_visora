@@ -66,26 +66,52 @@
     </div>
 </section>
 
-{{-- Paket (DUMMY, nanti diganti query PaketLayanan) --}}
 <section id="paket" class="max-w-6xl mx-auto px-4 py-16">
     <h2 class="text-2xl md:text-3xl font-bold text-center">Paket Layanan</h2>
     <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        @foreach ([
-            ['Video Reels / TikTok', 'Video Editing', 150000, '3 hari'],
-            ['Video Promosi Produk', 'Video Editing', 350000, '5 hari'],
-            ['Video YouTube', 'Video Editing', 500000, '7 hari'],
-            ['Desain Logo', 'Desain Grafis', 250000, '4 hari'],
-            ['Poster / Flyer', 'Desain Grafis', 100000, '2 hari'],
-            ['Konten Feed & Story', 'Desain Grafis', 120000, '3 hari'],
-        ] as [$nama, $kategori, $harga, $durasi])
+        @forelse ($paket as $item)
             <div class="bg-white rounded-2xl border border-slate-200 p-6 flex flex-col">
-                <span class="text-xs font-semibold text-indigo-600 bg-indigo-50 rounded-full px-3 py-1 self-start">{{ $kategori }}</span>
-                <h3 class="mt-3 text-lg font-semibold">{{ $nama }}</h3>
-                <p class="mt-1 text-sm text-slate-500">Estimasi {{ $durasi }}</p>
-                <p class="mt-4 text-2xl font-bold">Rp {{ number_format($harga, 0, ',', '.') }}</p>
-                <a href="#" class="mt-5 rounded-lg bg-indigo-600 text-white text-center font-medium py-2 hover:bg-indigo-700">Pesan</a>
+                <span class="text-xs font-semibold text-indigo-600 bg-indigo-50 rounded-full px-3 py-1 self-start">{{ $item->nama_kategori ?: 'Layanan' }}</span>
+                <h3 class="mt-3 text-lg font-semibold">{{ $item->nama_paket }}</h3>
+                @if ($item->deskripsi)
+                    <p class="mt-2 text-sm text-slate-600">{{ $item->deskripsi }}</p>
+                @endif
+                <p class="mt-1 text-sm text-slate-500">Estimasi {{ $item->estimasi_hari }} hari</p>
+                <p class="mt-4 text-2xl font-bold">Rp {{ number_format((float) $item->harga, 0, ',', '.') }}</p>
+                @auth
+                    @if (auth()->user()->role === 'user')
+                        <form method="POST" action="{{ route('pemesanan.store') }}" class="mt-5 space-y-3">
+                            @csrf
+                            <input type="hidden" name="paket_layanan_id" value="{{ $item->id }}">
+                            <label class="block text-sm font-medium text-slate-700" for="deadline-{{ $item->id }}">Deadline</label>
+                            <input id="deadline-{{ $item->id }}" type="date" name="deadline" min="{{ now()->toDateString() }}" value="{{ old('deadline') }}" required class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+                            <label class="block text-sm font-medium text-slate-700" for="brief-{{ $item->id }}">Brief pesanan</label>
+                            <textarea id="brief-{{ $item->id }}" name="brief" rows="3" required maxlength="10000" placeholder="Ceritakan kebutuhan dan detail pesanan" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">{{ old('brief') }}</textarea>
+                            @if ($addons->isNotEmpty())
+                                <fieldset class="space-y-2">
+                                    <legend class="text-sm font-medium text-slate-700">Add-on (opsional)</legend>
+                                    @foreach ($addons as $addon)
+                                        <label class="flex items-start gap-2 text-sm text-slate-600">
+                                            <input type="checkbox" name="addon_ids[]" value="{{ $addon->id }}" @checked(in_array($addon->id, old('addon_ids', []))) class="mt-1 rounded border-slate-300">
+                                            <span>{{ $addon->nama_addon }} · Rp {{ number_format((float) $addon->harga, 0, ',', '.') }}</span>
+                                        </label>
+                                    @endforeach
+                                </fieldset>
+                            @endif
+                            <button type="submit" class="w-full rounded-lg bg-indigo-600 text-white text-center font-medium py-2 hover:bg-indigo-700">Buat Pesanan</button>
+                        </form>
+                    @else
+                        <p class="mt-5 rounded-lg bg-slate-100 text-slate-600 text-center text-sm py-2">Login sebagai pelanggan untuk memesan.</p>
+                    @endif
+                @else
+                    <a href="{{ route('login') }}" class="mt-5 block rounded-lg bg-indigo-600 text-white text-center font-medium py-2 hover:bg-indigo-700">Login untuk memesan</a>
+                @endauth
             </div>
-        @endforeach
+        @empty
+            <div class="sm:col-span-2 lg:col-span-3 rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center text-slate-600">
+                Paket layanan aktif belum tersedia. Silakan hubungi admin untuk informasi layanan.
+            </div>
+        @endforelse
     </div>
 </section>
 

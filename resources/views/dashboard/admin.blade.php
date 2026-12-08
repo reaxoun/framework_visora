@@ -3,37 +3,36 @@
 @section('title', 'Dashboard Admin')
 
 @section('content')
-<div class="max-w-6xl mx-auto px-4 py-10">
-    <h1 class="text-2xl md:text-3xl font-bold">Dashboard Admin</h1>
-    <p class="mt-1 text-slate-600">Kelola paket layanan dan tugaskan pesanan ke eksekutor.</p>
-
-    {{-- Angka DUMMY, nanti diganti query --}}
-    <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        @include('partials.stat-card', ['label' => 'Total Pesanan', 'nilai' => 24])
-        @include('partials.stat-card', ['label' => 'Menunggu Penugasan', 'nilai' => 5, 'warna' => 'text-amber-600'])
-        @include('partials.stat-card', ['label' => 'Sedang Dikerjakan', 'nilai' => 8, 'warna' => 'text-blue-600'])
-        @include('partials.stat-card', ['label' => 'Selesai', 'nilai' => 11, 'warna' => 'text-green-600'])
+<div class="max-w-7xl mx-auto px-5 py-10">
+    <div class="mb-8">
+        <p class="text-sm text-pink-500 font-semibold">ADMIN PANEL</p>
+        <h1 class="text-3xl font-bold text-[#172554] mt-1">Dashboard Admin</h1>
+        <p class="text-slate-500 mt-2">Ringkasan data layanan VISORA.</p>
     </div>
 
-    <div class="mt-10 grid md:grid-cols-2 gap-6">
-        <div class="bg-white rounded-2xl border border-slate-200 p-6">
-            <h2 class="font-semibold">Pesanan Menunggu Penugasan</h2>
-            <ul class="mt-4 divide-y divide-slate-100 text-sm">
-                @foreach ([['#001', 'Video Reels / TikTok', '10 Des 2026'], ['#002', 'Desain Logo', '12 Des 2026'], ['#003', 'Poster / Flyer', '14 Des 2026']] as [$kode, $paket, $deadline])
-                    <li class="py-3 flex items-center justify-between">
-                        <span><span class="font-medium">{{ $kode }}</span> {{ $paket }}<br><span class="text-slate-500">Deadline {{ $deadline }}</span></span>
-                        <a href="#" class="rounded-lg bg-indigo-600 text-white px-3 py-1.5 hover:bg-indigo-700">Tugaskan</a>
-                    </li>
-                @endforeach
-            </ul>
-        </div>
+    @if (! $databaseReady)
+        <div class="mb-6 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">Tabel pesanan belum tersedia. Impor struktur database VISORA atau jalankan migration yang sesuai untuk menampilkan ringkasan pesanan.</div>
+    @endif
 
-        <div class="bg-white rounded-2xl border border-slate-200 p-6">
-            <h2 class="font-semibold">Menu Cepat</h2>
-            <div class="mt-4 grid gap-3 text-sm">
-                <a href="#" class="rounded-lg border border-slate-200 px-4 py-3 hover:bg-slate-50">Kelola Kategori Layanan</a>
-                <a href="#" class="rounded-lg border border-slate-200 px-4 py-3 hover:bg-slate-50">Kelola Paket Layanan</a>
-                <a href="#" class="rounded-lg border border-slate-200 px-4 py-3 hover:bg-slate-50">Penugasan Pesanan</a>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        @foreach ([['Total Pesanan', $totalPesanan, 'bg-blue-50'], ['Menunggu Penugasan', $menungguPenugasan, 'bg-pink-50'], ['Pesanan Selesai', $pesananSelesai, 'bg-green-50'], ['Add-on Layanan', $jumlahAddon, 'bg-violet-50']] as [$label, $nilai, $warna])
+            <div class="{{ $warna }} rounded-2xl p-6 border border-slate-100">
+                <p class="text-sm text-slate-500">{{ $label }}</p>
+                <h2 class="text-3xl font-bold text-[#172554] mt-3">{{ $nilai }}</h2>
+            </div>
+        @endforeach
+    </div>
+
+    <div class="mt-8 bg-white rounded-2xl border border-slate-200 p-6">
+        <h2 class="font-bold text-[#172554] text-lg">Menu Pengelolaan</h2>
+        <div class="grid sm:grid-cols-2 gap-4 mt-5">
+            <a href="{{ route('addon-layanan.index') }}" class="p-5 rounded-xl border border-slate-200 hover:border-pink-300 hover:bg-pink-50">
+                <h3 class="font-semibold text-[#172554]">Add-on Layanan</h3>
+                <p class="text-sm text-slate-500 mt-1">Kelola layanan tambahan dan harga.</p>
+            </a>
+            <div class="p-5 rounded-xl border border-slate-200 bg-slate-50">
+                <h3 class="font-semibold text-[#172554]">Pesanan</h3>
+                <p class="text-sm text-slate-500 mt-1">Jumlah pesanan saat ini: {{ $totalPesanan }}.</p>
             </div>
         </div>
     </div>

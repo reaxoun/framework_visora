@@ -3,27 +3,32 @@
 @section('title', 'Dashboard Eksekutor')
 
 @section('content')
-<div class="max-w-6xl mx-auto px-4 py-10">
-    <h1 class="text-2xl md:text-3xl font-bold">Dashboard Eksekutor</h1>
-    <p class="mt-1 text-slate-600">Terima tugas, perbarui progres, dan unggah hasil pekerjaan.</p>
-
-    {{-- Angka DUMMY --}}
-    <div class="mt-8 grid sm:grid-cols-3 gap-4">
-        @include('partials.stat-card', ['label' => 'Tugas Baru', 'nilai' => 2, 'warna' => 'text-amber-600'])
-        @include('partials.stat-card', ['label' => 'Sedang Dikerjakan', 'nilai' => 3, 'warna' => 'text-blue-600'])
-        @include('partials.stat-card', ['label' => 'Selesai', 'nilai' => 9, 'warna' => 'text-green-600'])
+<div class="max-w-7xl mx-auto px-5 py-10">
+    <div class="mb-8">
+        <p class="text-sm text-pink-500 font-semibold">EXECUTOR AREA</p>
+        <h1 class="text-3xl font-bold text-[#172554] mt-1">Dashboard Eksekutor</h1>
+        <p class="text-slate-500 mt-2">Ringkasan penugasan untuk akun Anda.</p>
     </div>
-
-    <div class="mt-10 bg-white rounded-2xl border border-slate-200 p-6">
-        <h2 class="font-semibold">Tugas Saya</h2>
-        <ul class="mt-4 divide-y divide-slate-100 text-sm">
-            @foreach ([['#001', 'Video Reels / TikTok', '10 Des 2026', 'Baru'], ['#004', 'Video YouTube', '15 Des 2026', 'Dikerjakan']] as [$kode, $paket, $deadline, $status])
-                <li class="py-3 flex items-center justify-between">
-                    <span><span class="font-medium">{{ $kode }}</span> {{ $paket }}<br><span class="text-slate-500">Deadline {{ $deadline }} · {{ $status }}</span></span>
-                    <a href="#" class="rounded-lg border border-slate-300 px-3 py-1.5 hover:bg-slate-50">Lihat Detail</a>
-                </li>
-            @endforeach
-        </ul>
+    @if (! $ready)
+        <div class="mb-6 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">Tabel penugasan belum tersedia. Impor struktur database VISORA untuk menampilkan tugas.</div>
+    @endif
+    <div class="grid sm:grid-cols-3 gap-5">
+        @foreach ([['Tugas Baru', $baru, 'bg-pink-50'], ['Sedang Dikerjakan', $aktif, 'bg-blue-50'], ['Tugas Selesai', $selesai, 'bg-green-50']] as [$label, $nilai, $warna])
+            <div class="{{ $warna }} rounded-2xl p-6 border border-slate-100"><p class="text-sm text-slate-500">{{ $label }}</p><h2 class="text-3xl font-bold text-[#172554] mt-3">{{ $nilai }}</h2></div>
+        @endforeach
+    </div>
+    <div class="mt-8 bg-white rounded-2xl border border-slate-200 p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3"><h2 class="text-lg font-bold text-[#172554]">Tugas Saya</h2><a href="{{ route('penerimaan-pesanan.index') }}" class="text-sm font-medium text-indigo-600 hover:underline">Buka daftar penerimaan</a></div>
+        <div class="mt-5 divide-y divide-slate-100">
+            @forelse ($tugas as $task)
+                <div class="py-4 flex flex-wrap items-center justify-between gap-3">
+                    <div><h3 class="font-semibold text-[#172554]">{{ $task->nama_paket ?? 'Pesanan #' . $task->pemesanan_id }}</h3><p class="text-sm text-slate-500 mt-1">Pesanan #{{ $task->pemesanan_id }} @if ($task->deadline) · Deadline {{ \Carbon\Carbon::parse($task->deadline)->format('d M Y') }} @endif</p></div>
+                    <span class="rounded-full bg-slate-100 text-slate-700 px-3 py-1 text-xs">{{ str($task->status_penugasan)->replace('_', ' ')->title() }}</span>
+                </div>
+            @empty
+                <p class="py-6 text-sm text-slate-500 text-center">Belum ada tugas yang ditugaskan ke akun Anda.</p>
+            @endforelse
+        </div>
     </div>
 </div>
 @endsection
