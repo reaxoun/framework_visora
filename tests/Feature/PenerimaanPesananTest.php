@@ -19,9 +19,17 @@ class PenerimaanPesananTest extends TestCase
         $this->withoutVite();
     }
 
+    private function createEksekutor(): User
+    {
+        return User::factory()->create(['role' => 'eksekutor']);
+    }
+
     public function test_index_handles_missing_penugasan_table_gracefully(): void
     {
-        $this->get(route('penerimaan-pesanan.index'))
+        $eksekutor = $this->createEksekutor();
+
+        $this->actingAs($eksekutor)
+            ->get(route('penerimaan-pesanan.index'))
             ->assertOk()
             ->assertSee('Penerimaan Pesanan');
     }
@@ -29,7 +37,7 @@ class PenerimaanPesananTest extends TestCase
     public function test_eksekutor_can_accept_penugasan(): void
     {
         $this->createPenugasanSchema();
-        $eksekutor = User::factory()->create();
+        $eksekutor = $this->createEksekutor();
 
         $penugasanId = $this->seedPenugasan($eksekutor->id);
 
@@ -63,7 +71,7 @@ class PenerimaanPesananTest extends TestCase
     public function test_rejecting_penugasan_requires_alasan(): void
     {
         $this->createPenugasanSchema();
-        $eksekutor = User::factory()->create();
+        $eksekutor = $this->createEksekutor();
         $penugasanId = $this->seedPenugasan($eksekutor->id);
 
         $this->actingAs($eksekutor)
@@ -94,7 +102,7 @@ class PenerimaanPesananTest extends TestCase
     public function test_cannot_respond_twice_to_same_penugasan(): void
     {
         $this->createPenugasanSchema();
-        $eksekutor = User::factory()->create();
+        $eksekutor = $this->createEksekutor();
         $penugasanId = $this->seedPenugasan($eksekutor->id);
 
         $this->actingAs($eksekutor)->post(route('penerimaan-pesanan.store', $penugasanId), [
@@ -115,8 +123,8 @@ class PenerimaanPesananTest extends TestCase
     public function test_other_eksekutor_cannot_access_or_respond_to_penugasan(): void
     {
         $this->createPenugasanSchema();
-        $eksekutorA = User::factory()->create();
-        $eksekutorB = User::factory()->create();
+        $eksekutorA = $this->createEksekutor();
+        $eksekutorB = $this->createEksekutor();
         $penugasanId = $this->seedPenugasan($eksekutorA->id);
 
         $this->actingAs($eksekutorB)

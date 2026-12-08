@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\AddonLayanan;
+use App\Models\User;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
@@ -13,10 +14,14 @@ class AddonLayananTest extends TestCase
 {
     use RefreshDatabase;
 
+    private User $admin;
+
     protected function setUp(): void
     {
         parent::setUp();
         $this->withoutVite();
+        $this->admin = User::factory()->create(['role' => 'admin']);
+        $this->actingAs($this->admin);
     }
 
     public function test_index_displays_and_filters_addons(): void

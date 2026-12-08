@@ -8,8 +8,8 @@ use App\Http\Controllers\PenerimaanPesananController;
 use App\Http\Controllers\PemesananController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', HomeController::class)->name('home');
-Route::get('/home', fn () => redirect()->route('home'));
+Route::redirect('/', '/home');
+Route::get('/home', HomeController::class)->name('home');
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', fn () => view('auth.login'))->name('login');

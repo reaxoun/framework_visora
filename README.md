@@ -88,15 +88,13 @@ VISORA adalah platform digital berbasis Laravel yang menghubungkan pelanggan (**
 
 ## Akun Seeder
 
-> Seeder akun pengguna dikelola pada bagian Authentication & RBAC (Zalfa). Setelah seeder dijalankan (`php artisan db:seed`), akun default per role dapat digunakan untuk login:
+Jalankan `php artisan db:seed` untuk membuat akun bawaan per role (dari `UserSeeder`):
 
 | Role | Email | Password | Keterangan |
 | --- | --- | --- | --- |
-| **Admin** | `admin@visora.test` | `password` | Mengelola master data & penugasan pesanan (T2) |
-| **User** | `user@visora.test` | `password` | Melakukan pemesanan paket layanan (T1) |
-| **Eksekutor** | `eksekutor@visora.test` | `password` | Menerima/menolak pesanan (T3), update progres (T4), unggah hasil (T5) |
-
-*(Sesuaikan kredensial di atas apabila seeder pada PR Authentication menggunakan email/password yang berbeda.)*
+| **Admin** | `admin@visora.com` | `Admin12345` | Mengelola master data & penugasan pesanan (T2) |
+| **User** | `user@visora.com` | `User12345` | Melakukan pemesanan paket layanan (T1) |
+| **Eksekutor** | `eksekutor@visora.com` | `Eksekutor12345` | Menerima/menolak pesanan (T3), update progres (T4), unggah hasil (T5) |
 
 ---
 
