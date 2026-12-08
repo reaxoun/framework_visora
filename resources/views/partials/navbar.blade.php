@@ -6,10 +6,10 @@
 
 <nav class="bg-white border-b border-slate-200">
     <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
-        <a href="/" class="text-xl font-bold text-indigo-600">VISORA</a>
+        <a href="/home" class="text-xl font-bold text-indigo-600">VISORA</a>
 
         <div class="flex items-center gap-5 text-sm font-medium">
-            <a href="/" class="hover:text-indigo-600">Beranda</a>
+            <a href="/home" class="hover:text-indigo-600">Beranda</a>
 
             @if ($role === 'guest')
                 <a href="#" class="hover:text-indigo-600">Login</a>

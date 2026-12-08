@@ -5,9 +5,11 @@ use App\Http\Controllers\PenerimaanPesananController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
+Route::redirect('/', '/home');
+
+Route::get('/home', function () {
     return view('home');
-});
+})->name('home');
 
 Route::get('/tes-layout', function () {
     return view('tes-layout');
