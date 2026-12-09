@@ -145,20 +145,25 @@
 
                 <div class="mx-auto grid max-w-5xl gap-4 md:grid-cols-2">
                     @foreach ($kategoris as $kat)
+                        @php
+                            $katPosterUrl = null;
+                            if (!empty($kat->foto)) {
+                                $katPosterUrl = str_starts_with($kat->foto, 'images/')
+                                    ? asset($kat->foto)
+                                    : route('kategori-layanan.photo', $kat->id);
+                            } elseif (mb_strtolower(trim($kat->nama_kategori)) === 'video editing') {
+                                $katPosterUrl = asset('images/poster-visora-video-editing.png');
+                            } elseif (mb_strtolower(trim($kat->nama_kategori)) === 'desain grafis') {
+                                $katPosterUrl = asset('images/poster-visora-desain-grafis.png');
+                            }
+                        @endphp
                         <button type="button"
                                 data-kategori-card="{{ $kat->id }}"
                                 data-kategori-nama="{{ $kat->nama_kategori }}"
                                 class="kategori-btn text-left bg-white rounded-2xl border-2 border-slate-200 p-5 transition hover:border-pink-300 focus:outline-none">
-                            @if (mb_strtolower(trim($kat->nama_kategori)) === 'video editing')
-                                <img src="{{ asset('images/poster-visora-video-editing.png') }}"
-                                     alt="Poster layanan video editing VISORA: Shoot, Edit, Deliver, Repeat"
-                                     loading="lazy"
-                                     decoding="async"
-                                     class="mx-auto mb-5 block h-auto w-full max-w-56 rounded-xl border border-slate-200 object-contain">
-                            @endif
-                            @if (mb_strtolower(trim($kat->nama_kategori)) === 'desain grafis')
-                                <img src="{{ asset('images/poster-visora-desain-grafis.png') }}"
-                                     alt="Contoh poster desain grafis VISORA tentang precision agriculture"
+                            @if ($katPosterUrl)
+                                <img src="{{ $katPosterUrl }}"
+                                     alt="Poster layanan {{ $kat->nama_kategori }}"
                                      loading="lazy"
                                      decoding="async"
                                      class="mx-auto mb-5 block h-auto w-full max-w-56 rounded-xl border border-slate-200 object-contain">
