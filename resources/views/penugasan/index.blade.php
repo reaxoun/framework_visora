@@ -3,7 +3,9 @@
 @section('title', 'Penugasan & Monitoring Pesanan')
 
 @section('content')
-<div class="max-w-7xl mx-auto px-5 py-10 space-y-10">
+<div class="dashboard-shell">
+    <div>@include('partials.dashboard-sidebar')</div>
+    <section class="dashboard-main space-y-10">
     <div>
         <p class="text-sm text-pink-500 font-semibold">TRANSAKSI T2 · ADMIN</p>
         <h1 class="text-2xl md:text-3xl font-bold text-[#172554] mt-1">Penugasan & Monitoring Pesanan</h1>
@@ -136,6 +138,7 @@
                 </tbody>
             </table>
         </div>
+    </section>
     </section>
 </div>
 @endsection

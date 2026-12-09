@@ -3,7 +3,9 @@
 @section('title', 'Master Add-on Layanan')
 
 @section('content')
-<div class="max-w-6xl mx-auto px-4 py-10">
+<div class="dashboard-shell">
+    <div>@include('partials.dashboard-sidebar')</div>
+    <section class="dashboard-main">
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
             <h1 class="text-2xl md:text-3xl font-bold">Master Add-on Layanan</h1>
@@ -110,5 +112,6 @@
             </div>
         @endif
     </div>
+    </section>
 </div>
 @endsection

@@ -3,7 +3,9 @@
 @section('title', 'Penerimaan Pesanan')
 
 @section('content')
-<div class="max-w-6xl mx-auto px-4 py-10 space-y-8">
+<div class="dashboard-shell">
+    <div>@include('partials.dashboard-sidebar')</div>
+    <section class="dashboard-main space-y-8">
     <div>
         <h1 class="text-2xl md:text-3xl font-bold">Penerimaan Pesanan</h1>
         <p class="mt-1 text-slate-600">Tinjau penugasan pesanan yang masuk lalu pilih untuk menerima atau menolak tugas.</p>
@@ -91,5 +93,6 @@
             </div>
         </section>
     @endif
+    </section>
 </div>
 @endsection
