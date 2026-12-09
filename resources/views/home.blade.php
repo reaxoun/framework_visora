@@ -39,7 +39,7 @@
     }
 </style>
 {{-- Hero --}}
-<section class="bg-gradient-to-br from-[#172554] to-[#303f73] text-white" style="background: linear-gradient(135deg, #172554 0%, #303f73 100%)">
+<section class="bg-[#172554] text-white" style="min-height: calc(100vh - 5rem); display: flex; align-items: center; background-image: linear-gradient(rgba(23, 37, 84, .68), rgba(23, 37, 84, .74)), url('{{ asset('images/bg-camera.jpg') }}'); background-position: center; background-size: cover;">
     <div class="max-w-6xl mx-auto px-4 py-20 md:py-28 text-center">
         <h1 class="visora-title-light text-4xl md:text-5xl font-bold leading-tight">
             Jasa Video Editing & Desain Grafis<br class="hidden md:block"> yang Praktis dan Terorganisir
