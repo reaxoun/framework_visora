@@ -135,12 +135,26 @@
                     </div>
                 </div>
 
-                <div class="grid md:grid-cols-2 gap-5">
+                <div class="mx-auto grid max-w-5xl gap-4 md:grid-cols-2">
                     @foreach ($kategoris as $kat)
                         <button type="button"
                                 data-kategori-card="{{ $kat->id }}"
                                 data-kategori-nama="{{ $kat->nama_kategori }}"
-                                class="kategori-btn text-left bg-white rounded-2xl border-2 border-slate-200 p-6 transition hover:border-pink-300 focus:outline-none">
+                                class="kategori-btn text-left bg-white rounded-2xl border-2 border-slate-200 p-5 transition hover:border-pink-300 focus:outline-none">
+                            @if (mb_strtolower(trim($kat->nama_kategori)) === 'video editing')
+                                <img src="{{ asset('images/poster-visora-video-editing.png') }}"
+                                     alt="Poster layanan video editing VISORA: Shoot, Edit, Deliver, Repeat"
+                                     loading="lazy"
+                                     decoding="async"
+                                     class="mx-auto mb-5 block h-auto w-full max-w-56 rounded-xl border border-slate-200 object-contain">
+                            @endif
+                            @if (mb_strtolower(trim($kat->nama_kategori)) === 'desain grafis')
+                                <img src="{{ asset('images/poster-visora-desain-grafis.png') }}"
+                                     alt="Contoh poster desain grafis VISORA tentang precision agriculture"
+                                     loading="lazy"
+                                     decoding="async"
+                                     class="mx-auto mb-5 block h-auto w-full max-w-56 rounded-xl border border-slate-200 object-contain">
+                            @endif
                             <div class="flex items-center justify-between gap-3">
                                 <span class="text-xs font-semibold text-[#172554] bg-pink-50 rounded-full px-3 py-1">Kategori #{{ $loop->iteration }}</span>
                                 <span class="kategori-check hidden text-xs font-semibold text-white bg-pink-600 rounded-full px-3 py-1">Dipilih</span>
