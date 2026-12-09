@@ -3,7 +3,9 @@
 @section('title', 'Dashboard Saya')
 
 @section('content')
-<div class="max-w-7xl mx-auto px-5 py-10">
+<div class="dashboard-shell">
+    <div>@include('partials.dashboard-sidebar')</div>
+    <section class="dashboard-main">
     <div class="mb-8">
         <p class="text-sm text-pink-500 font-semibold">CUSTOMER AREA</p>
         <h1 class="text-3xl font-bold text-[#172554] mt-1">Dashboard Saya</h1>
@@ -26,7 +28,7 @@
     <div class="mt-8 bg-white rounded-2xl border border-slate-200 p-6">
         <div class="flex flex-wrap justify-between items-center gap-3">
             <h2 class="text-lg font-bold text-[#172554]">Pesanan Saya</h2>
-            <a href="{{ route('home') }}#paket" class="bg-[#172554] text-white px-4 py-2 rounded-lg text-sm hover:bg-blue-900">Lihat Paket Layanan</a>
+            <a href="{{ route('katalog-layanan') }}" class="bg-[#172554] text-white px-4 py-2 rounded-lg text-sm hover:bg-blue-900">Pesan Layanan</a>
         </div>
         <div class="mt-5 overflow-x-auto">
             <table class="w-full text-sm text-left">
@@ -90,5 +92,6 @@
             </table>
         </div>
     </div>
+</section>
 </div>
 @endsection

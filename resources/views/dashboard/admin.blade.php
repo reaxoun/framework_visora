@@ -3,7 +3,9 @@
 @section('title', 'Dashboard Admin')
 
 @section('content')
-<div class="max-w-7xl mx-auto px-5 py-10">
+<div class="dashboard-shell">
+    <div>@include('partials.dashboard-sidebar')</div>
+    <section class="dashboard-main">
     <div class="mb-8">
         <p class="text-sm text-pink-500 font-semibold">ADMIN PANEL</p>
         <h1 class="text-3xl font-bold text-[#172554] mt-1">Dashboard Admin</h1>
@@ -89,5 +91,6 @@
             </div>
         </div>
     @endif
+</section>
 </div>
 @endsection

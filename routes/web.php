@@ -15,6 +15,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::redirect('/', '/home');
 Route::get('/home', HomeController::class)->name('home');
+Route::get('/katalog-layanan', [HomeController::class, 'catalog'])->name('katalog-layanan');
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', fn () => view('auth.login'))->name('login');

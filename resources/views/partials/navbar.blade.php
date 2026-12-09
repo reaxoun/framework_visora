@@ -19,21 +19,25 @@
                 @else
                     @php($role = auth()->user()->role)
 
-                    @if($role === 'admin')
-                        <a href="{{ route('dashboard.admin') }}" class="hover:text-pink-300">Dashboard</a>
-                        <a href="{{ route('kategori-layanan.index') }}" class="hover:text-pink-300">Kategori</a>
-                        <a href="{{ route('paket-layanan.index') }}" class="hover:text-pink-300">Paket</a>
-                        <a href="{{ route('addon-layanan.index') }}" class="hover:text-pink-300">Add-on</a>
-                        <a href="{{ route('penugasan.index') }}" class="hover:text-pink-300">Penugasan</a>
-                    @elseif($role === 'user')
-                        <a href="{{ route('dashboard.user') }}" class="hover:text-pink-300">Dashboard</a>
-                        <a href="{{ route('home') }}#paket" class="hover:text-pink-300">Pesan Layanan</a>
-                    @elseif($role === 'eksekutor')
-                        <a href="{{ route('dashboard.eksekutor') }}" class="hover:text-pink-300">Dashboard</a>
-                        <a href="{{ route('penerimaan-pesanan.index') }}" class="hover:text-pink-300">Penerimaan</a>
-                        <a href="{{ route('pengerjaan-pesanan.index') }}" class="hover:text-pink-300">Pengerjaan</a>
-                        <a href="{{ route('hasil-pekerjaan.index') }}" class="hover:text-pink-300">Unggah Hasil</a>
-                        <a href="{{ route('home') }}#paket" class="hover:text-pink-300">Katalog</a>
+                    @if (request()->routeIs('dashboard.*'))
+                        <span class="text-sm text-pink-200">Area {{ ucfirst($role) }}</span>
+                    @else
+                        @if($role === 'admin')
+                            <a href="{{ route('dashboard.admin') }}" class="hover:text-pink-300">Dashboard</a>
+                            <a href="{{ route('kategori-layanan.index') }}" class="hover:text-pink-300">Kategori</a>
+                            <a href="{{ route('paket-layanan.index') }}" class="hover:text-pink-300">Paket</a>
+                            <a href="{{ route('addon-layanan.index') }}" class="hover:text-pink-300">Add-on</a>
+                            <a href="{{ route('penugasan.index') }}" class="hover:text-pink-300">Penugasan</a>
+                        @elseif($role === 'user')
+                            <a href="{{ route('dashboard.user') }}" class="hover:text-pink-300">Dashboard</a>
+                            <a href="{{ route('katalog-layanan') }}" class="hover:text-pink-300">Pesan Layanan</a>
+                        @elseif($role === 'eksekutor')
+                            <a href="{{ route('dashboard.eksekutor') }}" class="hover:text-pink-300">Dashboard</a>
+                            <a href="{{ route('penerimaan-pesanan.index') }}" class="hover:text-pink-300">Penerimaan</a>
+                            <a href="{{ route('pengerjaan-pesanan.index') }}" class="hover:text-pink-300">Pengerjaan</a>
+                            <a href="{{ route('hasil-pekerjaan.index') }}" class="hover:text-pink-300">Unggah Hasil</a>
+                            <a href="{{ route('katalog-layanan') }}" class="hover:text-pink-300">Katalog</a>
+                        @endif
                     @endif
 
                     <span class="text-pink-200">
