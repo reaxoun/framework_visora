@@ -109,4 +109,26 @@ class KategoriLayananTest extends TestCase
 
         $this->assertDatabaseMissing('kategori_layanan', ['id' => $kategori->id]);
     }
+
+    public function test_can_upload_and_serve_kategori_photo(): void
+    {
+        \Illuminate\Support\Facades\Storage::fake('public');
+
+        $pngBytes = base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==');
+        $foto = \Illuminate\Http\UploadedFile::fake()->createWithContent('poster-motion.png', $pngBytes);
+
+        $this->post(route('kategori-layanan.store'), [
+            'nama_kategori' => 'Motion Graphic',
+            'deskripsi' => 'Layanan motion graphic & bumper',
+            'foto' => $foto,
+            'status' => 'aktif',
+        ])->assertRedirect(route('kategori-layanan.index'));
+
+        $kategori = KategoriLayanan::where('nama_kategori', 'Motion Graphic')->firstOrFail();
+        $this->assertNotNull($kategori->foto);
+        \Illuminate\Support\Facades\Storage::disk('public')->assertExists($kategori->foto);
+
+        $this->get(route('kategori-layanan.photo', $kategori))
+            ->assertOk();
+    }
 }

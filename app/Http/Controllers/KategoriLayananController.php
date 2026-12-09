@@ -7,8 +7,10 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
+use Symfony\Component\HttpFoundation\Response;
 
 class KategoriLayananController extends Controller
 {
@@ -45,8 +47,17 @@ class KategoriLayananController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $validated = $this->validateKategori($request);
+        $data = [
+            'nama_kategori' => $validated['nama_kategori'],
+            'deskripsi' => $validated['deskripsi'] ?? null,
+            'status' => $validated['status'],
+        ];
 
-        KategoriLayanan::create($validated);
+        if ($request->hasFile('foto') && Schema::hasColumn('kategori_layanan', 'foto')) {
+            $data['foto'] = $request->file('foto')->store('kategori-layanan', 'public');
+        }
+
+        KategoriLayanan::create($data);
 
         return redirect()
             ->route('kategori-layanan.index')
@@ -64,8 +75,21 @@ class KategoriLayananController extends Controller
     public function update(Request $request, KategoriLayanan $kategoriLayanan): RedirectResponse
     {
         $validated = $this->validateKategori($request, $kategoriLayanan);
+        $data = [
+            'nama_kategori' => $validated['nama_kategori'],
+            'deskripsi' => $validated['deskripsi'] ?? null,
+            'status' => $validated['status'],
+        ];
 
-        $kategoriLayanan->update($validated);
+        if ($request->hasFile('foto') && Schema::hasColumn('kategori_layanan', 'foto')) {
+            if (! empty($kategoriLayanan->foto) && ! str_starts_with($kategoriLayanan->foto, 'images/') && Storage::disk('public')->exists($kategoriLayanan->foto)) {
+                Storage::disk('public')->delete($kategoriLayanan->foto);
+            }
+
+            $data['foto'] = $request->file('foto')->store('kategori-layanan', 'public');
+        }
+
+        $kategoriLayanan->update($data);
 
         return redirect()
             ->route('kategori-layanan.index')
@@ -83,11 +107,31 @@ class KategoriLayananController extends Controller
                 ->with('error', 'Kategori tidak dapat dihapus karena masih memiliki paket layanan.');
         }
 
+        if (! empty($kategoriLayanan->foto) && ! str_starts_with($kategoriLayanan->foto, 'images/') && Storage::disk('public')->exists($kategoriLayanan->foto)) {
+            Storage::disk('public')->delete($kategoriLayanan->foto);
+        }
+
         $kategoriLayanan->delete();
 
         return redirect()
             ->route('kategori-layanan.index')
             ->with('success', 'Kategori layanan berhasil dihapus.');
+    }
+
+    public function photo(KategoriLayanan $kategoriLayanan): Response
+    {
+        abort_if(empty($kategoriLayanan->foto), 404);
+
+        if (str_starts_with($kategoriLayanan->foto, 'images/')) {
+            $full = public_path($kategoriLayanan->foto);
+            abort_unless(is_file($full), 404);
+
+            return response()->file($full);
+        }
+
+        abort_unless(Storage::disk('public')->exists($kategoriLayanan->foto), 404);
+
+        return Storage::disk('public')->response($kategoriLayanan->foto);
     }
 
     private function validateKategori(Request $request, ?KategoriLayanan $kategoriLayanan = null): array
@@ -100,11 +144,15 @@ class KategoriLayananController extends Controller
                 Rule::unique('kategori_layanan', 'nama_kategori')->ignore($kategoriLayanan?->id),
             ],
             'deskripsi' => ['nullable', 'string', 'max:2000'],
+            'foto' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
             'status' => ['required', 'in:aktif,nonaktif'],
         ], [
             'nama_kategori.required' => 'Nama kategori wajib diisi.',
             'nama_kategori.max' => 'Nama kategori maksimal 100 karakter.',
             'nama_kategori.unique' => 'Nama kategori sudah digunakan.',
+            'foto.image' => 'File yang diunggah harus berupa gambar/foto.',
+            'foto.mimes' => 'Format foto harus JPG, JPEG, PNG, atau WEBP.',
+            'foto.max' => 'Ukuran foto maksimal 5 MB.',
             'status.required' => 'Status wajib dipilih.',
             'status.in' => 'Status tidak valid.',
         ]);
