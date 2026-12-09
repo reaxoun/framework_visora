@@ -13,17 +13,24 @@ VISORA adalah platform digital berbasis Laravel yang menghubungkan pelanggan (**
 
 ## Alur Transaksi & Master Data
 
-### Master Data
-- **M1 — Kategori Layanan** (`kategori_layanan`)
-- **M2 — Paket Layanan Jasa** (`paket_layanan`)
-- **M3 — Add-on Layanan** (`addon_layanan`)
+### Master Data (M1–M3)
 
-### Transaksi Bisnis
-- **T1 — Pemesanan Paket Layanan** (Pelaksana: User)
-- **T2 — Penugasan Pesanan** (Pelaksana: Admin)
-- **T3 — Penerimaan Pesanan** (Pelaksana: Eksekutor)
-- **T4 — Pengerjaan Pesanan** (Pelaksana: Eksekutor)
-- **T5 — Pengunggahan Hasil Pekerjaan** (Pelaksana: Eksekutor)
+| Kode | Master Data | Tabel | Penanggung Jawab |
+| --- | --- | --- | --- |
+| **M1** | Kategori Layanan | `kategori_layanan` | **Zalfa Zahiya Nur Widianti** |
+| **M2** | Paket Layanan Jasa | `paket_layanan` | **Evelyn Indriany** |
+| **M3** | Add-on Layanan | `addon_layanan` | **Helga Dianova Ardhani** |
+
+### Transaksi Bisnis (T1–T5)
+
+| Kode | Transaksi Bisnis | Pelaksana | Penanggung Jawab |
+| --- | --- | --- | --- |
+| **T1** | Pemesanan Paket Layanan (Backend + Frontend) | User | **Zalfa Zahiya Nur Widianti** |
+| **T1** | Pemesanan Paket Layanan (Integrasi Frontend) | User | **Evelyn Indriany** |
+| **T2** | Penugasan Pesanan | Admin | **Evelyn Indriany** |
+| **T3** | Penerimaan Pesanan | Eksekutor | **Helga Dianova Ardhani** |
+| **T4** | Pengerjaan Pesanan | Eksekutor | **Zanuba Zahidah Muazzaroh** |
+| **T5** | Pengunggahan Hasil Pekerjaan | Eksekutor | **Zanuba Zahidah Muazzaroh** |
 
 > **Catatan:** Registrasi dan login dibuat sebagai fitur authentication/RBAC dan tidak dihitung sebagai transaksi bisnis.
 
@@ -39,8 +46,8 @@ VISORA adalah platform digital berbasis Laravel yang menghubungkan pelanggan (**
 
 | Anggota | NIM | Tanggung Jawab Utama |
 | --- | --- | --- |
-| **Zalfa Zahiya Nur Widianti (Ketua)** | `434251143` | M1 (Kategori Layanan), T1 Backend (Pemesanan + `DB::transaction()`), Authentication, RBAC (Admin, User, Eksekutor), Seeder Akun, Koordinasi Kelompok |
-| **Evelyn Indriany** | `434251116` | M2 (Paket Layanan), T1 Frontend, T2 (Penugasan Pesanan), Layout Blade, Halaman Guest, Dashboard per Role |
+| **Zalfa Zahiya Nur Widianti (Ketua)** | `434251143` | M1 (Kategori Layanan), T1 (Backend + Frontend Pemesanan & `DB::transaction()`), Authentication, RBAC (Admin, User, Eksekutor), Seeder Akun, Koordinasi Kelompok |
+| **Evelyn Indriany** | `434251116` | M2 (Paket Layanan), T1 (Frontend), T2 (Penugasan Pesanan), Layout Blade, Halaman Guest, Dashboard per Role |
 | **Helga Dianova Ardhani** | `434251119` | M3 (CRUD Master Data Add-on Layanan), T3 (Penerimaan Pesanan oleh Eksekutor), Pengelolaan GitHub & PR, Penyusunan README, Koordinasi Testing |
 | **Zanuba Zahidah Muazzaroh** | `434251144` | T4 (Pengerjaan Pesanan), T5 (Pengunggahan Hasil Pekerjaan), Koordinasi Database & ERD, Laporan Query Builder |
 
