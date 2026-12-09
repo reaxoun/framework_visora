@@ -214,6 +214,9 @@
                         </button>
                     @endforeach
                 </div>
+                <div id="paket-empty-msg" class="hidden rounded-2xl border border-dashed border-slate-300 bg-white p-6 text-center text-sm text-slate-500">
+                    Belum ada paket layanan aktif pada kategori ini.
+                </div>
             </div>
 
             {{-- LANGKAH 3: PILIH ADD-ON (OPSIONAL) --}}
@@ -439,10 +442,16 @@ document.addEventListener('DOMContentLoaded', function () {
         labelKategoriAddon.textContent = activeKategoriNama;
 
         // Filter paket sesuai kategori
+        let visiblePaketCount = 0;
         paketBtns.forEach(function (p) {
             const match = p.dataset.paketKategori === activeKategoriId;
             p.classList.toggle('hidden', !match);
+            if (match) visiblePaketCount++;
         });
+        const paketEmptyMsg = document.getElementById('paket-empty-msg');
+        if (paketEmptyMsg) {
+            paketEmptyMsg.classList.toggle('hidden', visiblePaketCount > 0);
+        }
 
         // Reset paket jika tidak cocok dengan kategori baru
         if (activePaketBtn && activePaketBtn.dataset.paketKategori !== activeKategoriId) {

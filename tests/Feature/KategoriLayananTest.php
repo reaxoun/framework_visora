@@ -31,51 +31,43 @@ class KategoriLayananTest extends TestCase
         ]);
 
         KategoriLayanan::create([
-            'nama_kategori' => 'Desain Grafis',
-            'deskripsi' => 'Jasa desain',
+            'nama_kategori' => 'Animasi 3D',
+            'deskripsi' => 'Jasa animasi',
             'status' => 'nonaktif',
         ]);
 
         $this->get(route('kategori-layanan.index'))
             ->assertOk()
             ->assertSee('Video Editing')
-            ->assertSee('Desain Grafis');
+            ->assertSee('Animasi 3D');
 
         $this->get(route('kategori-layanan.index', ['q' => 'Video', 'status' => 'aktif']))
             ->assertOk()
             ->assertSee('Video Editing')
-            ->assertDontSee('Jasa desain');
+            ->assertDontSee('Animasi 3D');
     }
 
-    public function test_can_create_and_update_allowed_kategori_and_rejects_other_names(): void
+    public function test_can_create_and_update_custom_kategori(): void
     {
         $this->get(route('kategori-layanan.create'))->assertOk();
 
-        // Menolak nama di luar opsi Video Editing / Desain Grafis
         $this->post(route('kategori-layanan.store'), [
-            'nama_kategori' => 'Fotografi Bebas',
-            'deskripsi' => 'Tidak diizinkan',
-            'status' => 'aktif',
-        ])->assertSessionHasErrors('nama_kategori');
-
-        $this->post(route('kategori-layanan.store'), [
-            'nama_kategori' => 'Desain Grafis',
-            'deskripsi' => 'Logo dan poster',
+            'nama_kategori' => 'Motion Graphic',
+            'deskripsi' => 'Animasi logo dan bumper video',
             'status' => 'aktif',
         ])->assertRedirect(route('kategori-layanan.index'));
 
-        $kategori = KategoriLayanan::where('nama_kategori', 'Desain Grafis')->firstOrFail();
+        $kategori = KategoriLayanan::where('nama_kategori', 'Motion Graphic')->firstOrFail();
 
         $this->put(route('kategori-layanan.update', $kategori), [
-            'nama_kategori' => 'Desain Grafis',
-            'deskripsi' => 'Identitas visual brand & poster promosi',
+            'nama_kategori' => 'Motion Graphic & 3D',
+            'deskripsi' => 'Animasi 2D dan 3D',
             'status' => 'nonaktif',
         ])->assertRedirect(route('kategori-layanan.index'));
 
         $this->assertDatabaseHas('kategori_layanan', [
             'id' => $kategori->id,
-            'nama_kategori' => 'Desain Grafis',
-            'deskripsi' => 'Identitas visual brand & poster promosi',
+            'nama_kategori' => 'Motion Graphic & 3D',
             'status' => 'nonaktif',
         ]);
     }
@@ -107,7 +99,7 @@ class KategoriLayananTest extends TestCase
     public function test_can_delete_unused_kategori(): void
     {
         $kategori = KategoriLayanan::create([
-            'nama_kategori' => 'Desain Grafis',
+            'nama_kategori' => 'Fotografi Produk',
             'deskripsi' => null,
             'status' => 'aktif',
         ]);

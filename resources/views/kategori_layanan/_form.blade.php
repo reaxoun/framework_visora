@@ -1,17 +1,10 @@
 @csrf
 
 <div>
-    <label for="nama_kategori" class="block text-sm font-medium text-slate-700">Pilih Kategori Layanan <span class="text-red-500">*</span></label>
-    <select id="nama_kategori" name="nama_kategori" required
-            class="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
-        <option value="">-- Pilih Kategori (Video Editing / Desain Grafis) --</option>
-        @foreach (['Video Editing', 'Desain Grafis'] as $opsiKategori)
-            <option value="{{ $opsiKategori }}" @selected(old('nama_kategori', $kategori->nama_kategori ?? '') === $opsiKategori)>
-                {{ $opsiKategori }}
-            </option>
-        @endforeach
-    </select>
-    <p class="mt-1 text-xs text-slate-500">Fokus kategori VISORA terbatas pada Video Editing dan Desain Grafis agar paket serta add-on tetap selaras.</p>
+    <label for="nama_kategori" class="block text-sm font-medium text-slate-700">Nama Kategori <span class="text-red-500">*</span></label>
+    <input id="nama_kategori" type="text" name="nama_kategori" value="{{ old('nama_kategori', $kategori->nama_kategori ?? '') }}" required maxlength="100"
+           placeholder="Contoh: Motion Graphic, Animasi 3D, Fotografi Produk..."
+           class="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
     @error('nama_kategori')
         <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
     @enderror
