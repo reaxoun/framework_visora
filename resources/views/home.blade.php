@@ -1,33 +1,69 @@
 @extends('layouts.app')
 
-@section('title', 'Beranda')
+@section('title', $catalogOnly ? 'Katalog Layanan' : 'Beranda')
 
 @section('content')
 
+@unless ($catalogOnly)
+<style>
+    @keyframes visora-text-shine {
+        from { background-position: 100% 0; }
+        to { background-position: 0 0; }
+    }
+
+    .visora-title-light {
+        color: #fff;
+        background-image: linear-gradient(
+            105deg,
+            #fff 0%,
+            #fff 34%,
+            #f9a8d4 43%,
+            #ff4fa3 48%,
+            #fff 52%,
+            #ff4fa3 56%,
+            #f9a8d4 62%,
+            #fff 72%,
+            #fff 100%
+        );
+        background-size: 250% 100%;
+        background-position: 100% 0;
+        background-clip: text;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        animation: visora-text-shine 2.4s ease-in-out infinite alternate;
+        filter: drop-shadow(0 0 12px rgba(249, 168, 212, .42));
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .visora-title-light { animation: none; }
+    }
+</style>
 {{-- Hero --}}
-<section class="bg-gradient-to-br from-indigo-600 to-violet-600 text-white">
+<section class="bg-gradient-to-br from-[#172554] to-[#303f73] text-white" style="background: linear-gradient(135deg, #172554 0%, #303f73 100%)">
     <div class="max-w-6xl mx-auto px-4 py-20 md:py-28 text-center">
-        <h1 class="text-4xl md:text-5xl font-bold leading-tight">
+        <h1 class="visora-title-light text-4xl md:text-5xl font-bold leading-tight">
             Jasa Video Editing & Desain Grafis<br class="hidden md:block"> yang Praktis dan Terorganisir
         </h1>
-        <p class="mt-5 text-indigo-100 max-w-2xl mx-auto">
+        <p class="mt-5 text-pink-100 max-w-2xl mx-auto">
             VISORA menghubungkan Anda dengan tenaga kreatif profesional untuk kebutuhan video dan desain, dari konten media sosial sampai identitas brand.
         </p>
         <div class="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
-            <a href="#paket" class="rounded-lg bg-white text-indigo-700 font-semibold px-6 py-3 hover:bg-indigo-50">Mulai Pilih Layanan</a>
+            <a href="{{ route('katalog-layanan') }}" class="rounded-lg bg-white text-[#172554] font-semibold px-6 py-3 hover:bg-pink-50">Mulai Pilih Layanan</a>
             @guest
                 <a href="{{ route('register') }}" class="rounded-lg border border-white/60 font-semibold px-6 py-3 hover:bg-white/10">Daftar Sekarang</a>
             @endguest
         </div>
     </div>
 </section>
+@endunless
 
 {{-- Fokus layanan --}}
+@unless ($catalogOnly)
 <section class="max-w-6xl mx-auto px-4 py-16">
     <h2 class="text-2xl md:text-3xl font-bold text-center">Fokus Layanan Kami</h2>
     <div class="mt-10 grid md:grid-cols-2 gap-6">
         <div class="bg-white rounded-2xl border border-slate-200 p-6">
-            <h3 class="text-xl font-semibold text-indigo-600">Video Editing</h3>
+            <h3 class="text-xl font-semibold text-[#172554]">Video Editing</h3>
             <ul class="mt-4 space-y-2 text-slate-600 list-disc list-inside">
                 <li>Video promosi produk atau bisnis</li>
                 <li>Konten media sosial (Reels dan TikTok)</li>
@@ -36,7 +72,7 @@
             </ul>
         </div>
         <div class="bg-white rounded-2xl border border-slate-200 p-6">
-            <h3 class="text-xl font-semibold text-indigo-600">Desain Grafis</h3>
+            <h3 class="text-xl font-semibold text-[#172554]">Desain Grafis</h3>
             <ul class="mt-4 space-y-2 text-slate-600 list-disc list-inside">
                 <li>Logo dan identitas visual brand</li>
                 <li>Poster dan flyer promosi</li>
@@ -59,7 +95,7 @@
                 ['4', 'Kirim Brief', 'Isi brief & deadline, lalu pantau hasil pengerjaan.'],
             ] as [$no, $judul, $isi])
                 <div class="text-center">
-                    <div class="mx-auto h-12 w-12 rounded-full bg-indigo-100 text-indigo-600 font-bold flex items-center justify-center">{{ $no }}</div>
+                    <div class="mx-auto h-12 w-12 rounded-full bg-pink-100 text-pink-600 font-bold flex items-center justify-center">{{ $no }}</div>
                     <h3 class="mt-4 font-semibold">{{ $judul }}</h3>
                     <p class="mt-1 text-sm text-slate-600">{{ $isi }}</p>
                 </div>
@@ -67,11 +103,12 @@
         </div>
     </div>
 </section>
+@endunless
 
 {{-- Pemesanan Bertahap: 1. Kategori -> 2. Paket -> 3. Add-on -> 4. Brief & Deadline --}}
 <section id="paket" class="max-w-6xl mx-auto px-4 py-16">
     <div class="text-center max-w-2xl mx-auto">
-        <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full">Pemesanan Layanan</span>
+        <span class="text-xs font-bold uppercase tracking-wider text-[#172554] bg-pink-50 px-3 py-1 rounded-full">Pemesanan Layanan</span>
         <h2 class="mt-3 text-2xl md:text-3xl font-bold">Pilih Layanan Sesuai Kebutuhan Anda</h2>
         <p class="mt-2 text-slate-600 text-sm md:text-base">
             Ikuti langkah berurutan di bawah ini: pilih kategori terlebih dahulu, lalu pilih paket dan add-on yang sesuai.
@@ -90,7 +127,7 @@
             {{-- LANGKAH 1: PILIH KATEGORI --}}
             <div id="step-kategori" class="space-y-5">
                 <div class="flex items-center gap-3">
-                    <span class="h-8 w-8 rounded-full bg-indigo-600 text-white text-sm font-bold flex items-center justify-center">1</span>
+                    <span class="h-8 w-8 rounded-full bg-[#172554] text-white text-sm font-bold flex items-center justify-center">1</span>
                     <div>
                         <h3 class="text-lg md:text-xl font-bold text-slate-900">Pilih Kategori Layanan</h3>
                         <p class="text-sm text-slate-500">Pilih jenis jasa kreatif yang Anda butuhkan.</p>
@@ -102,10 +139,10 @@
                         <button type="button"
                                 data-kategori-card="{{ $kat->id }}"
                                 data-kategori-nama="{{ $kat->nama_kategori }}"
-                                class="kategori-btn text-left bg-white rounded-2xl border-2 border-slate-200 p-6 transition hover:border-indigo-400 focus:outline-none">
+                                class="kategori-btn text-left bg-white rounded-2xl border-2 border-slate-200 p-6 transition hover:border-pink-300 focus:outline-none">
                             <div class="flex items-center justify-between gap-3">
-                                <span class="text-xs font-semibold text-indigo-600 bg-indigo-50 rounded-full px-3 py-1">Kategori #{{ $loop->iteration }}</span>
-                                <span class="kategori-check hidden text-xs font-semibold text-white bg-indigo-600 rounded-full px-3 py-1">Dipilih</span>
+                                <span class="text-xs font-semibold text-[#172554] bg-pink-50 rounded-full px-3 py-1">Kategori #{{ $loop->iteration }}</span>
+                                <span class="kategori-check hidden text-xs font-semibold text-white bg-pink-600 rounded-full px-3 py-1">Dipilih</span>
                             </div>
                             <h4 class="mt-3 text-xl font-bold text-slate-900">{{ $kat->nama_kategori }}</h4>
                             @if ($kat->deskripsi)
@@ -119,10 +156,10 @@
             {{-- LANGKAH 2: PILIH PAKET LAYANAN --}}
             <div id="step-paket" class="space-y-5 hidden">
                 <div class="flex items-center gap-3">
-                    <span class="h-8 w-8 rounded-full bg-indigo-600 text-white text-sm font-bold flex items-center justify-center">2</span>
+                    <span class="h-8 w-8 rounded-full bg-[#172554] text-white text-sm font-bold flex items-center justify-center">2</span>
                     <div>
                         <h3 class="text-lg md:text-xl font-bold text-slate-900">
-                            Pilih Paket <span id="label-kategori-paket" class="text-indigo-600"></span>
+                            Pilih Paket <span id="label-kategori-paket" class="text-pink-600"></span>
                         </h3>
                         <p class="text-sm text-slate-500">Paket di bawah ini menyesuaikan dengan kategori yang Anda pilih.</p>
                     </div>
@@ -136,11 +173,11 @@
                                 data-paket-nama="{{ $item->nama_paket }}"
                                 data-paket-harga="{{ (float) $item->harga }}"
                                 data-paket-estimasi="{{ $item->estimasi_hari }}"
-                                class="paket-btn hidden text-left bg-white rounded-2xl border-2 border-slate-200 p-6 flex flex-col justify-between transition hover:border-indigo-400 focus:outline-none">
+                                class="paket-btn hidden text-left bg-white rounded-2xl border-2 border-slate-200 p-6 flex flex-col justify-between transition hover:border-pink-300 focus:outline-none">
                             <div>
                                 <div class="flex items-center justify-between gap-2">
-                                    <span class="text-xs font-semibold text-indigo-600 bg-indigo-50 rounded-full px-3 py-1">{{ $item->nama_kategori ?: 'Layanan' }}</span>
-                                    <span class="paket-check hidden text-xs font-semibold text-white bg-indigo-600 rounded-full px-3 py-1">Paket Dipilih</span>
+                                    <span class="text-xs font-semibold text-[#172554] bg-pink-50 rounded-full px-3 py-1">{{ $item->nama_kategori ?: 'Layanan' }}</span>
+                                    <span class="paket-check hidden text-xs font-semibold text-white bg-pink-600 rounded-full px-3 py-1">Paket Dipilih</span>
                                 </div>
                                 <h4 class="mt-3 text-lg font-bold text-slate-900">{{ $item->nama_paket }}</h4>
                                 @if ($item->deskripsi)
@@ -159,12 +196,12 @@
             {{-- LANGKAH 3: PILIH ADD-ON (OPSIONAL) --}}
             <div id="step-addon" class="space-y-5 hidden">
                 <div class="flex items-center gap-3">
-                    <span class="h-8 w-8 rounded-full bg-indigo-600 text-white text-sm font-bold flex items-center justify-center">3</span>
+                    <span class="h-8 w-8 rounded-full bg-[#172554] text-white text-sm font-bold flex items-center justify-center">3</span>
                     <div>
                         <h3 class="text-lg md:text-xl font-bold text-slate-900">
                             Pilih Add-on Tambahan <span class="text-sm font-normal text-slate-500">(Opsional)</span>
                         </h3>
-                        <p class="text-sm text-slate-500">Centang layanan tambahan yang sesuai dengan kebutuhan paket <span id="label-kategori-addon" class="font-medium text-indigo-600"></span> Anda.</p>
+                        <p class="text-sm text-slate-500">Centang layanan tambahan yang sesuai dengan kebutuhan paket <span id="label-kategori-addon" class="font-medium text-pink-600"></span> Anda.</p>
                     </div>
                 </div>
 
@@ -174,24 +211,24 @@
                                data-addon-kategori="{{ $addon->kategori_layanan_id ?? '' }}"
                                data-addon-harga="{{ (float) $addon->harga }}"
                                data-addon-nama="{{ $addon->nama_addon }}"
-                               class="addon-item hidden cursor-pointer bg-white rounded-2xl border-2 border-slate-200 p-5 flex flex-col justify-between transition hover:border-indigo-300">
+                               class="addon-item hidden cursor-pointer bg-white rounded-2xl border-2 border-slate-200 p-5 flex flex-col justify-between transition hover:border-pink-300">
                             <div>
                                 <div class="flex items-start justify-between gap-3">
-                                    <span class="text-xs font-semibold rounded-full px-2.5 py-0.5 {{ $addon->kategori_layanan_id ? 'bg-indigo-50 text-indigo-700' : 'bg-slate-100 text-slate-700' }}">
+                                    <span class="text-xs font-semibold rounded-full px-2.5 py-0.5 {{ $addon->kategori_layanan_id ? 'bg-pink-50 text-pink-700' : 'bg-slate-100 text-slate-700' }}">
                                         {{ $addon->nama_kategori ? 'Khusus ' . $addon->nama_kategori : 'Semua Kategori' }}
                                     </span>
                                     <input type="checkbox"
                                            name="addon_ids[]"
                                            value="{{ $addon->id }}"
                                            @checked(in_array($addon->id, old('addon_ids', [])))
-                                           class="addon-checkbox h-5 w-5 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500">
+                                           class="addon-checkbox h-5 w-5 rounded border-slate-300 text-pink-600 focus:ring-pink-500">
                                 </div>
                                 <h4 class="mt-3 font-semibold text-slate-900">{{ $addon->nama_addon }}</h4>
                                 @if ($addon->deskripsi)
                                     <p class="mt-1.5 text-xs text-slate-600">{{ $addon->deskripsi }}</p>
                                 @endif
                             </div>
-                            <p class="mt-4 text-base font-bold text-indigo-600">
+                            <p class="mt-4 text-base font-bold text-pink-600">
                                 + Rp {{ number_format((float) $addon->harga, 0, ',', '.') }}
                             </p>
                         </label>
@@ -202,7 +239,7 @@
             {{-- LANGKAH 4: RINGKASAN & FORM BRIEF / DEADLINE --}}
             <div id="step-checkout" class="space-y-5 hidden">
                 <div class="flex items-center gap-3">
-                    <span class="h-8 w-8 rounded-full bg-indigo-600 text-white text-sm font-bold flex items-center justify-center">4</span>
+                    <span class="h-8 w-8 rounded-full bg-[#172554] text-white text-sm font-bold flex items-center justify-center">4</span>
                     <div>
                         <h3 class="text-lg md:text-xl font-bold text-slate-900">Ringkasan & Detail Pesanan</h3>
                         <p class="text-sm text-slate-500">Periksa total biaya lalu lengkapi brief dan target selesai.</p>
@@ -229,14 +266,14 @@
                             <div class="pt-2">
                                 <div class="flex justify-between gap-2">
                                     <span class="text-slate-500">Add-on (<span id="summary-addon-count">0</span>)</span>
-                                    <span id="summary-harga-addon" class="font-medium text-indigo-600">+ Rp 0</span>
+                                    <span id="summary-harga-addon" class="font-medium text-pink-600">+ Rp 0</span>
                                 </div>
                                 <ul id="summary-addon-list" class="mt-1.5 text-xs text-slate-500 space-y-1"></ul>
                             </div>
                         </div>
                         <div class="pt-3 border-t border-slate-200 flex items-center justify-between">
                             <span class="font-semibold text-slate-900">Total Estimasi</span>
-                            <span id="summary-total" class="text-2xl font-extrabold text-indigo-600">Rp 0</span>
+                            <span id="summary-total" class="text-2xl font-extrabold text-pink-600">Rp 0</span>
                         </div>
                     </div>
 
@@ -251,16 +288,16 @@
                                                min="{{ now()->toDateString() }}"
                                                value="{{ old('deadline') }}"
                                                required
-                                               class="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                               class="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-pink-500">
                                     </div>
                                     <div>
                                         <label for="brief" class="block text-sm font-medium text-slate-700">Brief / Instruksi Pesanan <span class="text-red-500">*</span></label>
                                         <textarea id="brief" name="brief" rows="4" required maxlength="10000"
                                                   placeholder="Jelaskan konsep, referensi gaya visual, ukuran, teks, atau link materi mentah..."
-                                                  class="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">{{ old('brief') }}</textarea>
+                                                  class="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-pink-500">{{ old('brief') }}</textarea>
                                     </div>
                                     <button type="submit"
-                                            class="w-full rounded-lg bg-indigo-600 text-white font-semibold py-3 hover:bg-indigo-700 transition">
+                                            class="w-full rounded-lg bg-[#172554] text-white font-semibold py-3 hover:bg-[#26376c] transition">
                                         Buat Pesanan Sekarang
                                     </button>
                                 </div>
@@ -273,14 +310,14 @@
                                 </div>
                             @endif
                         @else
-                            <div class="rounded-xl bg-indigo-50/60 border border-indigo-100 p-6 text-center space-y-4">
+                            <div class="rounded-xl bg-pink-50/60 border border-pink-100 p-6 text-center space-y-4">
                                 <div>
                                     <h4 class="font-bold text-slate-900 text-lg">Siap Memesan Paket Ini?</h4>
                                     <p class="mt-1 text-sm text-slate-600">Silakan masuk atau buat akun pelanggan terlebih dahulu untuk mengisi brief dan mengirim pesanan.</p>
                                 </div>
                                 <div class="flex flex-col sm:flex-row gap-3 justify-center">
-                                    <a href="{{ route('login') }}" class="rounded-lg bg-indigo-600 text-white font-semibold px-5 py-2.5 text-sm hover:bg-indigo-700">Login Pelanggan</a>
-                                    <a href="{{ route('register') }}" class="rounded-lg border border-indigo-300 bg-white text-indigo-700 font-semibold px-5 py-2.5 text-sm hover:bg-indigo-50">Daftar Akun Baru</a>
+                                    <a href="{{ route('login') }}" class="rounded-lg bg-[#172554] text-white font-semibold px-5 py-2.5 text-sm hover:bg-[#26376c]">Login Pelanggan</a>
+                                    <a href="{{ route('register') }}" class="rounded-lg border border-pink-300 bg-white text-pink-700 font-semibold px-5 py-2.5 text-sm hover:bg-pink-50">Daftar Akun Baru</a>
                                 </div>
                             </div>
                         @endauth
@@ -336,10 +373,10 @@ document.addEventListener('DOMContentLoaded', function () {
                 const h = parseFloat(card.dataset.addonHarga || '0');
                 hargaAddon += h;
                 chosenNames.push(card.dataset.addonNama + ' (+ ' + formatRupiah(h) + ')');
-                card.classList.add('border-indigo-600', 'bg-indigo-50/30');
+                card.classList.add('border-pink-600', 'bg-pink-50/30');
                 card.classList.remove('border-slate-200');
             } else {
-                card.classList.remove('border-indigo-600', 'bg-indigo-50/30');
+                card.classList.remove('border-pink-600', 'bg-pink-50/30');
                 card.classList.add('border-slate-200');
             }
         });
@@ -362,8 +399,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
         kategoriBtns.forEach(function (b) {
             const selected = b.dataset.kategoriCard === activeKategoriId;
-            b.classList.toggle('border-indigo-600', selected);
-            b.classList.toggle('bg-indigo-50/40', selected);
+            b.classList.toggle('border-pink-600', selected);
+            b.classList.toggle('bg-pink-50/40', selected);
             b.classList.toggle('border-slate-200', !selected);
             const badge = b.querySelector('.kategori-check');
             if (badge) badge.classList.toggle('hidden', !selected);
@@ -383,7 +420,7 @@ document.addEventListener('DOMContentLoaded', function () {
             activePaketBtn = null;
             selectedPaketInput.value = '';
             paketBtns.forEach(function (p) {
-                p.classList.remove('border-indigo-600', 'bg-indigo-50/40');
+                p.classList.remove('border-pink-600', 'bg-pink-50/40');
                 p.classList.add('border-slate-200');
                 const badge = p.querySelector('.paket-check');
                 if (badge) badge.classList.add('hidden');
@@ -418,8 +455,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
         paketBtns.forEach(function (p) {
             const selected = p.dataset.paketCard === targetId;
-            p.classList.toggle('border-indigo-600', selected);
-            p.classList.toggle('bg-indigo-50/40', selected);
+            p.classList.toggle('border-pink-600', selected);
+            p.classList.toggle('bg-pink-50/40', selected);
             p.classList.toggle('border-slate-200', !selected);
             const badge = p.querySelector('.paket-check');
             if (badge) badge.classList.toggle('hidden', !selected);
