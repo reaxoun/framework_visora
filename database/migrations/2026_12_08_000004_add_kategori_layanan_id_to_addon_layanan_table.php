@@ -10,15 +10,9 @@ return new class extends Migration
     {
         if (Schema::hasTable('addon_layanan') && ! Schema::hasColumn('addon_layanan', 'kategori_layanan_id')) {
             Schema::table('addon_layanan', function (Blueprint $table) {
-                $table->unsignedBigInteger('kategori_layanan_id')->nullable()->after('id');
-
-                if (Schema::hasTable('kategori_layanan')) {
-                    $table->foreign('kategori_layanan_id', 'fk_addon_kategori')
-                        ->references('id')
-                        ->on('kategori_layanan')
-                        ->nullOnDelete()
-                        ->cascadeOnUpdate();
-                }
+                // Gunakan unsignedBigInteger dengan index tanpa foreign key ketat agar kompatibel
+                // baik dengan kategori_layanan.id bertipe INT (visora.sql) maupun BIGINT (Laravel migration).
+                $table->unsignedBigInteger('kategori_layanan_id')->nullable()->index('idx_addon_kategori')->after('id');
             });
         }
     }

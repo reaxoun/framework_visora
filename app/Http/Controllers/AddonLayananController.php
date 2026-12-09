@@ -62,6 +62,9 @@ class AddonLayananController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $validated = $this->validateAddon($request);
+        if (! Schema::hasColumn('addon_layanan', 'kategori_layanan_id')) {
+            unset($validated['kategori_layanan_id']);
+        }
 
         AddonLayanan::create($validated);
 
@@ -86,6 +89,9 @@ class AddonLayananController extends Controller
     public function update(Request $request, AddonLayanan $addonLayanan): RedirectResponse
     {
         $validated = $this->validateAddon($request);
+        if (! Schema::hasColumn('addon_layanan', 'kategori_layanan_id')) {
+            unset($validated['kategori_layanan_id']);
+        }
 
         $addonLayanan->update($validated);
 

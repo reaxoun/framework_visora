@@ -5,18 +5,21 @@ namespace Database\Seeders;
 use App\Models\AddonLayanan;
 use App\Models\KategoriLayanan;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Schema;
 
 class AddonLayananSeeder extends Seeder
 {
     public function run(): void
     {
-        $video = KategoriLayanan::where('nama_kategori', 'Video Editing')->first();
-        $desain = KategoriLayanan::where('nama_kategori', 'Desain Grafis')->first();
+        $hasKategoriTable = Schema::hasTable('kategori_layanan');
+        $hasKategoriCol = Schema::hasColumn('addon_layanan', 'kategori_layanan_id');
 
-        // Bersihkan nama add-on lama yang digantikan versi spesifik kategori jika belum dipakai pesanan
+        $video = $hasKategoriTable ? KategoriLayanan::where('nama_kategori', 'Video Editing')->first() : null;
+        $desain = $hasKategoriTable ? KategoriLayanan::where('nama_kategori', 'Desain Grafis')->first() : null;
+
         AddonLayanan::where('nama_addon', 'File Mentahan / Source File (PSD / AI / Premiere)')
             ->whereNotIn('id', function ($q) {
-                if (\Illuminate\Support\Facades\Schema::hasTable('pemesanan_addon')) {
+                if (Schema::hasTable('pemesanan_addon')) {
                     $q->select('addon_layanan_id')->from('pemesanan_addon');
                 } else {
                     $q->selectRaw('0');
@@ -96,6 +99,10 @@ class AddonLayananSeeder extends Seeder
         ];
 
         foreach ($items as $item) {
+            if (! $hasKategoriCol) {
+                unset($item['kategori_layanan_id']);
+            }
+
             AddonLayanan::updateOrCreate(
                 ['nama_addon' => $item['nama_addon']],
                 $item
