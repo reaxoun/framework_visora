@@ -107,7 +107,15 @@
 
 {{-- Pemesanan Bertahap (khusus halaman /katalog-layanan) --}}
 @if ($catalogOnly)
-<section id="paket" class="max-w-6xl mx-auto px-4 py-16">
+
+<div class="dashboard-shell">
+    <div>
+        @include('partials.dashboard-sidebar')
+    </div>
+
+    <section class="dashboard-main">
+
+    <section id="paket" class="max-w-6xl mx-auto px-4 py-16">
     <div class="text-center max-w-2xl mx-auto">
         <span class="text-xs font-bold uppercase tracking-wider text-[#172554] bg-pink-50 px-3 py-1 rounded-full">Pemesanan Layanan</span>
         <h2 class="mt-3 text-2xl md:text-3xl font-bold">Pilih Layanan Sesuai Kebutuhan Anda</h2>
