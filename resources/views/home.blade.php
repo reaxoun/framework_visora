@@ -105,7 +105,8 @@
 </section>
 @endunless
 
-{{-- Pemesanan Bertahap: 1. Kategori -> 2. Paket -> 3. Add-on -> 4. Brief & Deadline --}}
+{{-- Pemesanan Bertahap (khusus halaman /katalog-layanan) --}}
+@if ($catalogOnly)
 <section id="paket" class="max-w-6xl mx-auto px-4 py-16">
     <div class="text-center max-w-2xl mx-auto">
         <span class="text-xs font-bold uppercase tracking-wider text-[#172554] bg-pink-50 px-3 py-1 rounded-full">Pemesanan Layanan</span>
@@ -205,6 +206,11 @@
                     </div>
                 </div>
 
+                @if ($addons->isEmpty())
+                    <div class="rounded-2xl border border-dashed border-slate-300 bg-white p-6 text-center text-sm text-slate-500">
+                        Belum ada add-on layanan aktif saat ini.
+                    </div>
+                @else
                 <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4" id="addon-grid">
                     @foreach ($addons as $addon)
                         <label data-addon-card="{{ $addon->id }}"
@@ -234,6 +240,7 @@
                         </label>
                     @endforeach
                 </div>
+                @endif
             </div>
 
             {{-- LANGKAH 4: RINGKASAN & FORM BRIEF / DEADLINE --}}
@@ -501,5 +508,6 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 });
 </script>
+@endif
 
 @endsection

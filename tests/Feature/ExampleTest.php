@@ -14,5 +14,6 @@ class ExampleTest extends TestCase
     {
         $this->get('/')->assertRedirect('/home');
         $this->get('/home')->assertStatus(200);
+        $this->get('/katalog-layanan')->assertRedirect('/login');
     }
 }
